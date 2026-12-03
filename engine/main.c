@@ -1,6 +1,7 @@
 #include <stdio.h>
 
-static void sorting_benchmark(void);
+
+void sorting_benchmark(void);
 static void searching_benchmark(void);
 static void matrix_benchmark(void);
 
@@ -64,12 +65,6 @@ int main(void)
 
     return 0;
 }
-
-static void sorting_benchmark(void)
-{
-    printf("Sorting benchmark selected; implementation coming soon.\n");
-}
-
 static void searching_benchmark(void)
 {
     printf("Searching benchmark selected; implementation coming soon.\n");
