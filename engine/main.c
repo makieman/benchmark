@@ -11,7 +11,7 @@ int main(void)
     printf("Welcome to BenchLab!\n");
     printf("Laptop benchmarking tool\n");
 
-    for ()
+    for (;;)
     {
         int status;
         int ch;
