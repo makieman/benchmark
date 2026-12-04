@@ -2,6 +2,7 @@
 
 
 void sorting_benchmark(void);
+void insertion_sort(void);
 static void searching_benchmark(void);
 static void matrix_benchmark(void);
 
@@ -47,6 +48,7 @@ int main(void)
         {
             case 1:
                 sorting_benchmark();
+                insertion_sort();
                 break;
             case 2:
                 searching_benchmark();
