@@ -1,6 +1,5 @@
 #include <stdio.h>
 
-
 void sorting_benchmark(void);
 void merge_sort_benchmark(void);
 void insertion_sort(void);
@@ -62,7 +61,7 @@ int main(void)
                 printf("Thank you for using BenchLab!\n");
                 return 0;
             default:
-                printf("Invalid choice. Please select a number between 1 and 4.\n");
+                printf("Invalid choice. Please select a number between 1 and 4 above .\n");
                 break;
         }
     }
