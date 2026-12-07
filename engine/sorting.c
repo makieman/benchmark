@@ -69,10 +69,9 @@ for (int i = 0; i < size; i++)
     }
     clock_t end = clock();
     double time_taken = (double)(end - start_time) / CLOCKS_PER_SEC;
-    printf("-- insertin sort results --\n");
+    printf("-- Insertion Sort Results --\n");
 
-printf("-- Insertion Sort Results --\n");
-
+    printf("First 10 numbers after sorting: ");
 printf("First 10 numbers after sorting: ");
 
 for (int i = 0; i < 10; i++)
