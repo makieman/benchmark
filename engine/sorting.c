@@ -4,7 +4,7 @@
 
 // creating a sorting function
 #define SIZE 10000
-#define TRIALS 10    
+#define TRIALS 20 
 typedef struct {
     const char *name;
     double avg_time;
@@ -23,7 +23,7 @@ double sorting_benchmark(void)
     double total_time = 0.0;
 
     // Repeat the algorithm 10 times
-    for (int trial = 0; trial < 10; trial++)
+    for (int trial = 0; trial < TRIALS; trial++)
     {
         // Reset the array before each trial
         for (int i = 0; i < size; i++)
@@ -74,7 +74,7 @@ int numbers[SIZE];
 int size = SIZE;
 double total_time = 0.0;
 
-for (int trial = 0; trial < 10; trial++)
+for (int trial = 0; trial < TRIALS; trial++)
 {
     // Reset the array before each trial
     for (int i = 0; i < size; i++)
@@ -100,7 +100,6 @@ for (int trial = 0; trial < 10; trial++)
     total_time += time_taken;
 }
     double average_time = total_time / 10;
-    printf("-- Insertion Sort Results --\n");
     printf("Average time taken over 10 runs: %f seconds\n", average_time);
     printf("First 10 numbers after sorting: ");
     for (int i = 0; i < 10; i++)
@@ -180,7 +179,7 @@ double merge_sort_benchmark(void)
 
     double total_time = 0.0;
 
-    for (int trial = 0; trial < 10; trial++)
+    for (int trial = 0; trial < TRIALS; trial++)
     {
         // Reset the dataset
         for (int i = 0; i < SIZE; i++)
@@ -200,7 +199,7 @@ double merge_sort_benchmark(void)
         total_time += time_taken;
     }
 
-    double average_time = total_time / 10;
+    double average_time = total_time / TRIALS;
 
     printf("-- Merge Sort Results --\n");
     printf("Dataset size: %d\n", SIZE);

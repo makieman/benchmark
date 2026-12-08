@@ -5,9 +5,10 @@ typedef struct {
     const char *name;
     double avg_time;
 }sortingResult;   
-void sorting_benchmark(void);
-void merge_sort_benchmark(void);
-void insertion_sort(void);
+double sorting_benchmark(void);
+double  merge_sort_benchmark(void);
+double insertion_sort(void);
+
 static void searching_benchmark(void);
 static void matrix_benchmark(void);
 
@@ -53,7 +54,7 @@ int main(void)
         {
             case 1:
                 {
-                    double bubble_avg_time = sorting_benchmark();
+                double bubble_avg_time = sorting_benchmark();
                     double insertion_avg_time = insertion_sort();
                     double merge_avg_time = merge_sort_benchmark();
 
