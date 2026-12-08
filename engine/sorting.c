@@ -4,11 +4,16 @@
 
 // creating a sorting function
 #define SIZE 10000
+#define TRIALS 10    
+typedef struct {
+    const char *name;
+    double avg_time;
+}sortingResult;    
 void merge_sort(int *numbers,int *temp, int left, int right);
 void merge(int *numbers, int *temp, int left ,int mid, int right);
 
 
-void sorting_benchmark(void)
+double sorting_benchmark(void)
 {
     printf("-- Bubble Sort Benchmark --\n");
 
@@ -23,7 +28,7 @@ void sorting_benchmark(void)
         // Reset the array before each trial
         for (int i = 0; i < size; i++)
         {
-            numbers[i] = SIZE - i;
+            numbers[i] = SIZE - i; 
         }
 
         clock_t start_time = clock();
@@ -44,7 +49,7 @@ void sorting_benchmark(void)
 
         clock_t end_time = clock();
 
-        double execution_time =
+        double execution_time = 
             (double)(end_time - start_time) / CLOCKS_PER_SEC;
 
         total_time += execution_time;
@@ -60,8 +65,9 @@ void sorting_benchmark(void)
     }
 
     printf("\nAverage Execution Time: %.6f seconds\n", average_time);
+    return average_time;
 }
-void insertion_sort(void)
+double insertion_sort(void)
 {
 int numbers[SIZE];
 
@@ -102,7 +108,9 @@ for (int trial = 0; trial < 10; trial++)
         printf("%d ", numbers[i]);
     }
     printf("\n");
+    return average_time;
 }
+
 // Function declarations
 void merge_sort(int numbers[], int temp[], int left, int right)
 //
@@ -120,7 +128,6 @@ void merge_sort(int numbers[], int temp[], int left, int right)
 
     merge(numbers, temp, left, mid, right);
 }
-
 
 void merge(int numbers[], int temp[], int left, int mid, int right)
 {
@@ -158,7 +165,7 @@ void merge(int numbers[], int temp[], int left, int mid, int right)
 }
 
 
-void merge_sort_benchmark(void)
+double merge_sort_benchmark(void)
 {
     int *numbers = malloc(SIZE * sizeof(int));
     int *temp = malloc(SIZE * sizeof(int));
@@ -168,7 +175,7 @@ void merge_sort_benchmark(void)
         printf("Not enough memory to allocate\n");
         free(numbers);
         free(temp);
-        return;
+        return -1.0;
     }
 
     double total_time = 0.0;
@@ -206,7 +213,7 @@ void merge_sort_benchmark(void)
 
     printf("\nAverage Execution Time: %.6f seconds\n",
            average_time);
-
     free(numbers);
     free(temp);
+    return average_time;
 }

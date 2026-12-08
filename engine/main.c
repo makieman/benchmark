@@ -1,5 +1,10 @@
 #include <stdio.h>
 
+
+typedef struct {
+    const char *name;
+    double avg_time;
+}sortingResult;   
 void sorting_benchmark(void);
 void merge_sort_benchmark(void);
 void insertion_sort(void);
@@ -47,9 +52,37 @@ int main(void)
         switch (choice)
         {
             case 1:
-                sorting_benchmark();
-                insertion_sort();
-                merge_sort_benchmark();  
+                {
+                    double bubble_avg_time = sorting_benchmark();
+                    double insertion_avg_time = insertion_sort();
+                    double merge_avg_time = merge_sort_benchmark();
+
+
+                    sortingResult results[3] = {
+                        {"Bubble Sort", bubble_avg_time},
+                        {"Insertion Sort", insertion_avg_time},
+                        {"Merge Sort", merge_avg_time}
+                    };
+
+                    for (int i = 0; i < 3; i++)
+                    {
+                        for(int j = i + 1; j < 3; j++)
+                    {
+                            if (results[i].avg_time > results[j].avg_time)
+                            {
+                                sortingResult temp = results[i];
+                                results[i] = results[j];
+                                results[j] = temp;
+                            }
+                    }
+                    }
+
+                    printf("algoritims raking from fastest to slowest:\n");
+                    for (int i = 0; i < 3; i++)
+                    {
+                    printf("%d. %s: .%.6f seconds\n", i + 1  , results[i].name,results[i].avg_time);     
+                    }                        
+                }
                 break;
             case 2:
                 searching_benchmark();
