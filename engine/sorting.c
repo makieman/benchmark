@@ -4,11 +4,7 @@
 
 // creating a sorting function
 #define SIZE 10000
-#define TRIALS 20 
-typedef struct {
-    const char *name;
-    double avg_time;
-}sortingResult;    
+#define TRIALS 20    
 void merge_sort(int *numbers,int *temp, int left, int right);
 void merge(int *numbers, int *temp, int left ,int mid, int right);
 
@@ -100,7 +96,7 @@ for (int trial = 0; trial < TRIALS; trial++)
     total_time += time_taken;
 }
     double average_time = total_time / 10;
-    printf("Average time taken over 10 runs: %f seconds\n", average_time);
+    printf("Average time taken over 10 runs: %.6f seconds\n", average_time);
     printf("First 10 numbers after sorting: ");
     for (int i = 0; i < 10; i++)
     {
