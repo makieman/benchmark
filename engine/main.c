@@ -4,7 +4,9 @@
 typedef struct {
     const char *name;
     double avg_time;
-}sortingResult;   
+}sortingResult;
+
+
 double sorting_benchmark(void);
 double  merge_sort_benchmark(void);
 double insertion_sort(void);
