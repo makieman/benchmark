@@ -18,7 +18,7 @@ double sorting_benchmark(void)
 
     double total_time = 0.0;
 
-    // Repeat the algorithm 10 times
+    // Repeat the algorithm TRIALS times
     for (int trial = 0; trial < TRIALS; trial++)
     {
         // Reset the array before each trial
@@ -51,7 +51,7 @@ double sorting_benchmark(void)
         total_time += execution_time;
     }
 
-    double average_time = total_time / 10;
+    double average_time = total_time / TRIALS;
 
     printf("First 10 numbers: ");
 
@@ -95,8 +95,8 @@ for (int trial = 0; trial < TRIALS; trial++)
     double time_taken = (double)(end - start_time) / CLOCKS_PER_SEC;
     total_time += time_taken;
 }
-    double average_time = total_time / 10;
-    printf("Average time taken over 10 runs: %.6f seconds\n", average_time);
+    double average_time = total_time / TRIALS;
+    printf("Average time taken over %d runs: %.6f seconds\n", TRIALS, average_time);
     printf("First 10 numbers after sorting: ");
     for (int i = 0; i < 10; i++)
     {

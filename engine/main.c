@@ -59,9 +59,13 @@ int main(void)
                 double bubble_avg_time = sorting_benchmark();
                     double insertion_avg_time = insertion_sort();
                     double merge_avg_time = merge_sort_benchmark();
-
-
-                    sortingResult results[3] = {
+                    // adding a check to find if the benchmark faailed
+                    if (bubble_avg_time < 0 || insertion_avg_time < 0 || merge_avg_time < 0)
+                    {
+                        printf("One or more sorting benchmarks failed. Please check the implementation.\n");
+                        break;
+                    }
+                    sortingResult results[3] ={
                         {"Bubble Sort", bubble_avg_time},
                         {"Insertion Sort", insertion_avg_time},
                         {"Merge Sort", merge_avg_time}
@@ -71,7 +75,7 @@ int main(void)
                     {
                         for(int j = i + 1; j < 3; j++)
                     {
-                            if (results[i].avg_time > results[j].avg_time)
+                            if (results[i].avg_time < results[j].avg_time)
                             {
                                 sortingResult temp = results[i];
                                 results[i] = results[j];
@@ -80,10 +84,11 @@ int main(void)
                     }
                     }
 
-                    printf("algoritims raking from fastest to slowest:\n");
+                    printf("Sorting algorithms ranked from slowest to fastest:\n");
                     for (int i = 0; i < 3; i++)
                     {
-                    printf("%d. %s: .%.6f seconds\n", i + 1  , results[i].name,results[i].avg_time);     
+                        printf("%d. %-14s %.6f seconds\n",
+                               i + 1, results[i].name, results[i].avg_time);
                     }                        
                 }
                 break;
