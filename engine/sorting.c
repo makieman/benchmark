@@ -11,8 +11,6 @@ void merge(int *numbers, int *temp, int left ,int mid, int right);
 
 double sorting_benchmark(void)
 {
-    printf("-- Bubble Sort Benchmark --\n");
-
     int numbers[SIZE];
     int size = SIZE;
 
@@ -53,14 +51,16 @@ double sorting_benchmark(void)
 
     double average_time = total_time / TRIALS;
 
-    printf("First 10 numbers: ");
+    printf("Bubble Sort\n");
+    printf("  Dataset size: %d\n", size);
+    printf("  First 10 sorted values: ");
 
     for (int i = 0; i < 10; i++)
     {
         printf("%d ", numbers[i]);
     }
 
-    printf("\nAverage Execution Time: %.6f seconds\n", average_time);
+    printf("\n  Average time: %.6f seconds\n\n", average_time);
     return average_time;
 }
 double insertion_sort(void)
@@ -96,13 +96,15 @@ for (int trial = 0; trial < TRIALS; trial++)
     total_time += time_taken;
 }
     double average_time = total_time / TRIALS;
-    printf("Average time taken over %d runs: %.6f seconds\n", TRIALS, average_time);
-    printf("First 10 numbers after sorting: ");
+
+    printf("Insertion Sort\n");
+    printf("  Dataset size: %d\n", size);
+    printf("  First 10 sorted values: ");
     for (int i = 0; i < 10; i++)
     {
         printf("%d ", numbers[i]);
     }
-    printf("\n");
+    printf("\n  Average time: %.6f seconds\n\n", average_time);
     return average_time;
 }
 
@@ -197,17 +199,16 @@ double merge_sort_benchmark(void)
 
     double average_time = total_time / TRIALS;
 
-    printf("-- Merge Sort Results --\n");
-    printf("Dataset size: %d\n", SIZE);
-    printf("First 10 numbers: ");
+    printf("Merge Sort\n");
+    printf("  Dataset size: %d\n", SIZE);
+    printf("  First 10 sorted values: ");
 
     for (int i = 0; i < 10; i++)
     {
         printf("%d ", numbers[i]);
     }
 
-    printf("\nAverage Execution Time: %.6f seconds\n",
-           average_time);
+    printf("\n  Average time: %.6f seconds\n\n", average_time);
     free(numbers);
     free(temp);
     return average_time;
