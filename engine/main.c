@@ -56,6 +56,7 @@ int main(void)
         {
             case 1:
                 {
+                    printf("\n=== Sorting Benchmark Results ===\n\n");
                 double bubble_avg_time = sorting_benchmark();
                     double insertion_avg_time = insertion_sort();
                     double merge_avg_time = merge_sort_benchmark();
@@ -75,7 +76,7 @@ int main(void)
                     {
                         for(int j = i + 1; j < 3; j++)
                     {
-                            if (results[i].avg_time < results[j].avg_time)
+                            if (results[i].avg_time > results[j].avg_time)
                             {
                                 sortingResult temp = results[i];
                                 results[i] = results[j];
@@ -84,10 +85,11 @@ int main(void)
                     }
                     }
 
-                    printf("Sorting algorithms ranked from slowest to fastest:\n");
+                    printf("Ranking (fastest to slowest)\n");
+                    printf("%-6s %-18s %s\n", "Rank", "Algorithm", "Average time");
                     for (int i = 0; i < 3; i++)
                     {
-                        printf("%d. %-14s %.6f seconds\n",
+                        printf("%-6d %-18s %.6f seconds\n",
                                i + 1, results[i].name, results[i].avg_time);
                     }                        
                 }
