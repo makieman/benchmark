@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include "searching.h"
 
 
 typedef struct {
@@ -11,7 +12,6 @@ double sorting_benchmark(void);
 double  merge_sort_benchmark(void);
 double insertion_sort(void);
 
-static void searching_benchmark(void);
 static void matrix_benchmark(void);
 
 int main(void)
@@ -111,11 +111,6 @@ int main(void)
  
     return 0;
 }
-static void searching_benchmark(void)
-{
-    printf("Searching benchmark selected; implementation coming soon.\n");
-}
-
 static void matrix_benchmark(void)
 {
     printf("Matrix benchmark selected; implementation coming soon.\n");

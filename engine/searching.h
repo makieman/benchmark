@@ -1,4 +1,8 @@
 #ifndef SEARCHING_H
 #define SEARCHING_H
-/* TODO: declare linear_search, binary_search */
+
+int linear_search(const int number[], int size, int target);
+int binary_search(const int number[], int size, int target);
+void searching_benchmark(void);
+
 #endif
