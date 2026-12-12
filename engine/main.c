@@ -1,13 +1,15 @@
 #include <stdio.h>
 #include "searching.h"
 
+#include "matrix.h"
+
 
 typedef struct {
     const char *name;
     double avg_time;
 }sortingResult;
 
-
+void searching_benchmark(void);
 double sorting_benchmark(void);
 double  merge_sort_benchmark(void);
 double insertion_sort(void);
@@ -106,12 +108,8 @@ int main(void)
             default:
                 printf("Invalid choice. Please select a number between 1 and 4 above .\n");
                 break;
-        }
+        }[]
     }
  
     return 0;
-}
-static void matrix_benchmark(void)
-{
-    printf("Matrix benchmark selected; implementation coming soon.\n");
 }

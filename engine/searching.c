@@ -47,16 +47,19 @@ int binary_search(const int number[], int size, int target)
     }
     return -1;
 }
-
+// searching benchmark 
 void searching_benchmark(void)
-{
+{   
+    printf("--- Searching Benchmark ---\n");
     int number[SIZE];
 
     for(int i = 0; i < SIZE; i++)
     {
         number[i] = i + 1;
     }
-    int target = SIZE + 1;
+    int target;
+    printf("Enter a target number to search for (1 to %d): ", SIZE);
+    scanf("%d", &target);
      double linear_total = 0.0;
      double binary_total = 0.0;
 
