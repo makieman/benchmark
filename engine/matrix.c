@@ -77,9 +77,10 @@ void matrix_benchmark(void)
         }
         printf("\n");
     }
+    double avarage_time = total_time / TRIALS;
 
     printf("\nAverage time for matrix multiplication: %.6f seconds\n",
-           total_time / TRIALS);
+           avarage_time);
 
     free(a);
     free(b);
