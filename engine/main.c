@@ -14,7 +14,6 @@ double sorting_benchmark(void);
 double  merge_sort_benchmark(void);
 double insertion_sort(void);
 
-static void matrix_benchmark(void);
 
 int main(void)
 {
@@ -108,7 +107,7 @@ int main(void)
             default:
                 printf("Invalid choice. Please select a number between 1 and 4 above .\n");
                 break;
-        }[]
+        }
     }
  
     return 0;

@@ -8,7 +8,7 @@
 # define TRIALS 10
 # define ITERATIONS 1000
 
-int linear_search(const int number[], int size, int target)
+int   linear_search(const int number[], int size, int target)
 {
     int i = 0;
 
