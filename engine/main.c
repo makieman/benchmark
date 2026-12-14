@@ -8,7 +8,7 @@ typedef struct {
     const char *name;
     double avg_time;
 }sortingResult;
-
+  
 void searching_benchmark(void);
 double sorting_benchmark(void);
 double  merge_sort_benchmark(void);
@@ -47,7 +47,7 @@ int main(void)
             {
             }
             continue;
-        }
+        } 
 
         while ((ch = getchar()) != '\n' && ch != EOF)
         {
@@ -71,14 +71,14 @@ int main(void)
                         {"Bubble Sort", bubble_avg_time},
                         {"Insertion Sort", insertion_avg_time},
                         {"Merge Sort", merge_avg_time}
-                    };
+                    }1;
 
                     for (int i = 0; i < 3; i++)
                     {
                         for(int j = i + 1; j < 3; j++)
                     {
                             if (results[i].avg_time > results[j].avg_time)
-                            {
+                            { 
                                 sortingResult temp = results[i];
                                 results[i] = results[j];
                                 results[j] = temp;
@@ -106,7 +106,7 @@ int main(void)
                 return 0;
             default:
                 printf("Invalid choice. Please select a number between 1 and 4 above .\n");
-                break;
+                break; 
         }
     }
  
