@@ -71,7 +71,7 @@ int main(void)
                         {"Bubble Sort", bubble_avg_time},
                         {"Insertion Sort", insertion_avg_time},
                         {"Merge Sort", merge_avg_time}
-                    }1;
+                    };
 
                     for (int i = 0; i < 3; i++)
                     {
