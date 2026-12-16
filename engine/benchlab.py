@@ -11,7 +11,7 @@ choice = input ("Select a benchmark: ")
 executable = Path(__file__).with_name("benchmark.exe")
 result = subprocess.run(
     [str(executable)],
-    input=choice  + "\n",
+    input=choice  + "\n4\n",
     text=True,
     capture_output = True,
 )
