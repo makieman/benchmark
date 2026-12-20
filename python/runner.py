@@ -1,11 +1,10 @@
 import subprocess # Run external commands
 from pathlib import Path # For handling file paths
-from runner import run_benchamark # Import the run_benchmark function from runner.py
 
 #locate the file path of the benchmark.exe file
 
 BASE_DIR  = Path(__file__).resolve().parent.parent
-EXECUTABLE  = BASE_DIR / "engine" / "benchmark"
+EXECUTABLE  = BASE_DIR / "engine" / "benchmark.exe"
 
 def run_benchamark(choice, target=None):#matrix application does not require a targer number 
 
@@ -26,7 +25,6 @@ def run_benchamark(choice, target=None):#matrix application does not require a t
             text = True,
             timeout = 60
         )
-        return result.stdout 
         if result.returncode != 0:
             return f"Benchmark execution failed:\n{result.stderr}"   
         return result.stdout
