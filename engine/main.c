@@ -44,8 +44,13 @@ int main(void)
         {
             printf("Invalid input. Please enter a number between 1 and 4.\n");  
             while ((ch = getchar()) != '\n' && ch != EOF)
-            {
-            }
+            { 
+            
+
+
+
+
+ d           }
             continue;
         } 
 
