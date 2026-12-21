@@ -6,7 +6,7 @@ from pathlib import Path # For handling file paths
 BASE_DIR  = Path(__file__).resolve().parent.parent
 EXECUTABLE  = BASE_DIR / "engine" / "benchmark.exe"
 
-def run_benchamark(choice, target=None):#matrix application does not require a targer number 
+def run_benchmark(choice, target=None):#matrix application does not require a targer number 
 
     if choice not in (1,2,3,4):
         return "Invalid choice. Please select a number between 1 and 4."
