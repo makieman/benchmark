@@ -1,5 +1,4 @@
 import sqlite3
-import platform
 from pathlib import Path
 from datetime import datetime
 
@@ -15,21 +14,23 @@ def get_database_connection():
     DATABASE_DIR.mkdir(parents=True, exist_ok=True)  # Ensure the database directory exists
     connection = sqlite3.connect(DATABASE_PATH)
     return connection
+
+
 def initialize_database():
-    """create the benchmark_results table if it doesn't exist."""
+    """Create the benchmark tables if they do not exist."""
 
     connection = get_database_connection()
     cursor = connection.cursor()
+
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS benchmark_results (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             benchmark_type TEXT NOT NULL,
             target_value INTEGER,
-            run_date TEXT NOT NULL,
-        )"""
-    )
+            run_date TEXT NOT NULL
+        )
+    """)
 
-    #indivisual algorithim results
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS algorithm_results (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -37,14 +38,13 @@ def initialize_database():
             algorithm_name TEXT NOT NULL,
             execution_time REAL NOT NULL,
             FOREIGN KEY (benchmark_id) REFERENCES benchmark_results(id) ON DELETE CASCADE
-        )"""
-    )
+        )
+    """)
 
-    #Table 3 laptop information
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS laptop_info (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
-            run_id INTERGER NOT NULL UNIQUE,
+            run_id INTEGER NOT NULL UNIQUE,
             os_version TEXT,
             operating_system TEXT,
             processor TEXT,
@@ -55,19 +55,89 @@ def initialize_database():
             ram_size TEXT NOT NULL,
             gpu_model TEXT NOT NULL,
             FOREIGN KEY (benchmark_id) REFERENCES benchmark_results(id) ON DELETE CASCADE
-        )"""
-    )
+        )
+    """)
+
     connection.commit()
-    cursor = connection.cursor()
+    connection.close()
+
+    print("Database initialized successfully.")
 
 
+
+def save_benchmark_run(benchmark_type, results, target=None):
+    """Save one benchmark run and its algorithm results."""
+    connection = get_database_connection()
     try:
-        #save the benchmark session 
-        cursor.execute("""
-            INSERT INTO benchmark_results (benchamrk_type, target_value, run_date) VALUES (?,?,?)"""
-            ), (benchmark_type,
+        cursor = connection.cursor()
+        cursor.execute(
+            """
+            INSERT INTO benchmark_results (benchmark_type, target_value, run_date)
+            VALUES (?, ?, ?)
+            """,
+            (
+                benchmark_type,
                 target,
-                
-                datetime.now().isoform)
+                datetime.now().isoformat(timespec="seconds"),
+            ),
+        )
+        run_id = cursor.lastrowid
 
-        
+        for result in results:
+            cursor.execute(
+                """
+                INSERT INTO algorithm_results
+                    (benchmark_id, algorithm_name, execution_time)
+                VALUES (?, ?, ?)
+                """,
+                (
+                    run_id,
+                    result["algorithm_name"],
+                    result["execution_time"],
+                ),
+            )
+
+        connection.commit()
+        return run_id
+    except (sqlite3.Error, KeyError, TypeError, ValueError):
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+
+
+def get_recent_runs(limit=10):
+    """Retrieve the most recent benchmark runs."""
+    connection = get_database_connection()
+    try:
+        cursor = connection.cursor()
+        cursor.execute(
+            """
+            SELECT id, benchmark_type, target_value, run_date
+            FROM benchmark_results
+            ORDER BY id DESC
+            LIMIT ?
+            """,
+            (limit,),
+        )
+        return cursor.fetchall()
+    finally:
+        connection.close()
+
+
+def get_run_results(run_id):
+    """Retrieve algorithm results for one benchmark run."""
+    connection = get_database_connection()
+    try:
+        cursor = connection.cursor()
+        cursor.execute(
+            """
+            SELECT algorithm_name, execution_time
+            FROM algorithm_results
+            WHERE benchmark_id = ?
+            """,
+            (run_id,),
+        )
+        return cursor.fetchall()
+    finally:
+        connection.close()
