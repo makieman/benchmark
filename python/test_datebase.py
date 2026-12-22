@@ -1,43 +1,26 @@
-from database import(
-    intialize_database,
-    save_benchmark_run,
+from database import (
     get_recent_runs,
+    get_run_results,
+    initialize_database,
+    save_benchmark_run,
 )
 
-# 1. intialise database
-intialize_database()
 
+initialize_database()
 
-# prepare sample benchmark run data
-result = [
-    {
-        "algorithim_name": "Bubble Sort",
-        "execution_time": 0.109700
-    },
-    {
-        "algorithim_name": "Insertion Sort",
-        "execution_time": 0.055900
-    },
-    {
-        "algorithim_name": "Merge Sort",
-        "execution_time": 0.000450
-    }
+results = [
+    {"algorithm_name": "Bubble Sort", "execution_time": 0.109700},
+    {"algorithm_name": "Insertion Sort", "execution_time": 0.055900},
+    {"algorithm_name": "Merge Sort", "execution_time": 0.000450},
 ]
 
-# save benchmark run
-run_id = save_benchmark_run(benchmark_type="Sorting", results = results)
+run_id = save_benchmark_run(benchmark_type="Sorting", results=results)
+print(f"\nBenchmark saved. Run: {run_id}")
 
-print("\n Benchmark saved . Run ID: {run_id}")
-
-runs = get_recent_runs()
-
-for run in runs:
+print("\n=== Benchmark History ===")
+for run in get_recent_runs():
     print(run)
-#retrive the individual algorithim  
 
-print("\n === Algorithim results ===")
-
-saved_results = get_run-results(run_id)
-
-for result in saved_results:
-    print(result)   
+print("\n=== Algorithm Results ===")
+for result in get_run_results(run_id):
+    print(result)
