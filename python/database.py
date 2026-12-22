@@ -71,7 +71,7 @@ def save_benchmark_run(benchmark_type, results, target=None):
     try:
         cursor = connection.cursor()
         cursor.execute(
-            """
+            """ 
             INSERT INTO benchmark_results (benchmark_type, target_value, run_date)
             VALUES (?, ?, ?)
             """,
