@@ -1,6 +1,6 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11
-TARGET = main.exe
+TARGET = benchmark.exe
 SOURCES = main.c sorting.c searching.c matrix.c
 HEADERS = matrix.h searching.h
 

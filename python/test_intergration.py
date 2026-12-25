@@ -3,7 +3,7 @@ from database import (
     save_benchmark_run
 )
 
-from runner import parse_bechmark_result
+from runner import parse_benchmark_result
 
 
 #simulating the output
@@ -34,7 +34,7 @@ initialize_database()
 
 #parse the output
 
-data = parse_bechmark_result(c_output)
+data = parse_benchmark_result(c_output)
 
 #save the benxhmark runs
 

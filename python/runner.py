@@ -33,13 +33,15 @@ def run_benchmark(choice, target=None):#matrix application does not require a ta
         return f"Error: Benchamrk took too long"
     except OSError as error:
         return f"Error: Failed to execute benchmark: {error}"
-def parse_bechmark_result(output):
-    """convertin the structured c output """
+def parse_benchmark_result(output):
+    """Convert structured C benchmark output from JSON."""
     try:
-        data = json.loads(output)# converts the JSON text ino python dictoneries and list
-
-        return data
+        return json.loads(output)
 
     except json.JSONDecodeError:
-        print("could not read the benchamrk JSON output.")
+        print("Could not read the benchmark JSON output.")
         return None
+
+
+# Backward-compatible alias for existing scripts.
+parse_bechmark_result = parse_benchmark_result
