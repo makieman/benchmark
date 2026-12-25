@@ -5,7 +5,7 @@ from datetime import datetime
 
 #Locate the file path of the benchmark.db file
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATABASE_DIR = BASE_DIR / "database"
+DATABASE_DIR = BASE_DIR / "Database"
 DATABASE_PATH = DATABASE_DIR / "benchmark.db"
 
 
