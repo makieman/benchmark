@@ -50,17 +50,6 @@ double sorting_benchmark(void)
     }
 
     double average_time = total_time / TRIALS;
-
-    printf("Bubble Sort\n");
-    printf("  Dataset size: %d\n", size);
-    printf("  First 10 sorted values: ");
-
-    for (int i = 0; i < 10; i++)
-    {
-        printf("%d ", numbers[i]);
-    }
-
-    printf("\n  Average time: %.6f seconds\n\n", average_time);
     return average_time;
 }
 double insertion_sort(void)
@@ -96,15 +85,6 @@ for (int trial = 0; trial < TRIALS; trial++)
     total_time += time_taken;
 }
     double average_time = total_time / TRIALS;
-
-    printf("Insertion Sort\n");
-    printf("  Dataset size: %d\n", size);
-    printf("  First 10 sorted values: ");
-    for (int i = 0; i < 10; i++)
-    {
-        printf("%d ", numbers[i]);
-    }
-    printf("\n  Average time: %.6f seconds\n\n", average_time);
     return average_time;
 }
 

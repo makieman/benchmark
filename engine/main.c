@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "searching.h"
 
 #include "matrix.h"
@@ -13,10 +14,23 @@ void searching_benchmark(void);
 double sorting_benchmark(void);
 double  merge_sort_benchmark(void);
 double insertion_sort(void);
-
-
-int main(void)
+void print_sorting_json(sortingResult results[], int count)
 {
+    for (int i = 0; i < count; i++)
+    {
+        printf(
+            "{\"benchmark_type\":\"Sorting\","
+            "\"algorithm_name\":\"%s\","
+            "\"execution_time\":%.9f}\n",
+            results[i].name,
+            results[i].avg_time
+        );
+    }
+}
+
+int main(int argc, char *argv[])
+{
+    int json_mode = (argc > 1 && strcmp(argv[1], "--json") == 0);
     int choice = 0;
 
     printf("Welcome to BenchLab!\n");
@@ -63,7 +77,7 @@ int main(void)
             case 1:
                 {
                     printf("\n=== Sorting Benchmark Results ===\n\n");
-                double bubble_avg_time = sorting_benchmark();
+                    double bubble_avg_time = sorting_benchmark();
                     double insertion_avg_time = insertion_sort();
                     double merge_avg_time = merge_sort_benchmark();
                     // adding a check to find if the benchmark faailed
@@ -77,6 +91,11 @@ int main(void)
                         {"Insertion Sort", insertion_avg_time},
                         {"Merge Sort", merge_avg_time}
                     };
+                    if (json_mode)
+                    {
+                        print_sorting_json(results, 3);
+                        return 0;
+                    }
 
                     for (int i = 0; i < 3; i++)
                     {
