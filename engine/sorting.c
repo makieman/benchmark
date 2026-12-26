@@ -120,6 +120,7 @@ void merge(int numbers[], int temp[], int left, int mid, int right)
         }
         else
         {
+
             temp[k] = numbers[j++];
         }
         k++;
