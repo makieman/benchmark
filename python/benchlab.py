@@ -9,7 +9,7 @@ def display_menu():
     print("2. Searching Benchmark")
     print("3. Matrix benchmark")
     print("4. View Benchmark History")
-    print("4. Exit")
+    print("5. Exit")
 
 def main():
     initialize_database()
@@ -25,7 +25,7 @@ def main():
             continue
 
         if choice not in ("1", "2", "3"):
-            print("Invalid choice. Please select a number between 1 and 4.")
+            print("Invalid choice. Please select a number between 1 and 5.")
             continue
 
         if choice == "2":
