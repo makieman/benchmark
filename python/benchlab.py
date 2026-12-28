@@ -1,5 +1,6 @@
 from runner import parse_benchmark_result, run_benchmark
 from database import initialize_database, save_benchmark_run
+from reports import display_benchmark_history
 
 # function to display the benchmark menu 
 def display_menu():
@@ -7,6 +8,7 @@ def display_menu():
     print("1. Sorting Benchmark") 
     print("2. Searching Benchmark")
     print("3. Matrix benchmark")
+    print("4. View Benchmark History")
     print("4. Exit")
 
 def main():
@@ -15,9 +17,12 @@ def main():
         display_menu()
 
         choice = input("\nSelect a benchmark: ")
-        if choice == "4":
+        if choice == "5":
             print("Exiting Benchalab. see ya!")
             break
+        if choice == "4":
+            display_benchmark_history()
+            continue
 
         if choice not in ("1", "2", "3"):
             print("Invalid choice. Please select a number between 1 and 4.")
