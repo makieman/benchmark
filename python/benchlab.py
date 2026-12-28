@@ -1,4 +1,5 @@
-from runner import run_benchmark
+from runner import parse_benchmark_result, run_benchmark
+from database import initialize_database, save_benchmark_run
 
 # function to display the benchmark menu 
 def display_menu():
@@ -9,15 +10,15 @@ def display_menu():
     print("4. Exit")
 
 def main():
+    initialize_database()
     while True:
-        #dispay the benchmark menu
         display_menu()
 
         choice = input("\nSelect a benchmark: ")
         if choice == "4":
             print("Exiting Benchalab. see ya!")
             break
-#display the benchmark output based on the user choice
+
         if choice not in ("1", "2", "3"):
             print("Invalid choice. Please select a number between 1 and 4.")
             continue
@@ -38,6 +39,18 @@ def main():
 
         print("\nBenchmark Output:")
         print(output)
+
+        try:
+            parsed = parse_benchmark_result(output)
+            run_id = save_benchmark_run(
+                parsed["benchmark_type"],
+                parsed["result"],
+                parsed.get("target"),
+            )
+            print(f"\nBenchmark run saved with ID: {run_id}")
+        except ValueError as error:
+            print(f"Error parsing benchmark output: {error}")
+
 
 if __name__ == "__main__":
     main()
