@@ -8,6 +8,49 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE_DIR = BASE_DIR / "Database"
 DATABASE_PATH = DATABASE_DIR / "benchmark.db"
 
+def save_laptop_info(run_id, specs):
+    """Save laptop specifications for a benchmark run."""
+
+    connection = get_database_connection()
+    try:
+        cursor = connection.cursor()
+        cursor.execute(
+            """
+            INSERT INTO laptop_info (
+                run_id,
+                os_version,
+                operating_system,
+                processor,
+                cpu_counts,
+                python_version,
+                benchmark_id,
+                cpu_model,
+                ram_size,
+                gpu_model
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                run_id,
+                specs.get("os_version"),
+                specs.get("operating_system"),
+                specs.get("processor"),
+                specs.get("cpu_counts"),
+                specs.get("python_version"),
+                run_id,
+                specs.get("cpu_model", "Unknown"),
+                specs.get("ram_size", "Unknown"),
+                specs.get("gpu_model", "Unknown"),
+            ),
+        )
+        connection.commit()
+        return cursor.lastrowid
+    except (sqlite3.Error, KeyError, TypeError, ValueError):
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+
 
 def get_database_connection():
     """Establish a connection to the SQLite database."""

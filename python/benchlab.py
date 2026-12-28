@@ -1,8 +1,10 @@
 from runner import parse_benchmark_result, run_benchmark
-from database import initialize_database, save_benchmark_run
+from database import initialize_database, save_benchmark_run, save_laptop_info
 from reports import display_benchmark_history
+from system_info import get_laptop_specs
 
-# function to display the benchmark menu 
+
+# Function to display the benchmark menu.
 def display_menu():
     print("\nBenchmark Menu:")
     print("1. Sorting Benchmark") 
@@ -52,6 +54,7 @@ def main():
                 parsed["result"],
                 parsed.get("target"),
             )
+            save_laptop_info(run_id, get_laptop_specs())
             print(f"\nBenchmark run saved with ID: {run_id}")
         except ValueError as error:
             print(f"Error parsing benchmark output: {error}")
