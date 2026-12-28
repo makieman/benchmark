@@ -6,28 +6,14 @@ from database import (
 from runner import parse_benchmark_result
 
 
-#simulating the output
-c_output ="""
-{  
-       "benchmark_type":"sorting",
-       "result":[
-       {
-         "algorithm_name":"Bubble Sort",
-         "execution_time":0.123
-       },
-       {
-        "algorithm_name": "Insertion sort",
-        "execution_time": 0.056
-       },
-       {
-           "algorithm_name":"Merge Sort",
-           "execution_time":0.
-       
-       
-       ]
-
-}
-
+# Simulate the sorting output produced by the C benchmark.
+c_output = """
+=== Sorting Benchmark Results ===
+Ranking (fastest to slowest)
+Rank   Algorithm          Average time
+1      Merge Sort         0.001200 seconds
+2      Insertion Sort     0.056000 seconds
+3      Bubble Sort        0.123000 seconds
 """
 #initialize the database
 initialize_database()

@@ -9,7 +9,7 @@ typedef struct {
     const char *name;
     double avg_time;
 }sortingResult;
-  
+  // json result contaimig the all the 3 allgoritim result
 void searching_benchmark(void);
 double sorting_benchmark(void);
 double  merge_sort_benchmark(void);

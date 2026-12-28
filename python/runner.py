@@ -1,4 +1,5 @@
 import json
+import re
 import subprocess # Run external commands
 from pathlib import Path # For handling file paths
 
@@ -34,13 +35,119 @@ def run_benchmark(choice, target=None):#matrix application does not require a ta
     except OSError as error:
         return f"Error: Failed to execute benchmark: {error}"
 def parse_benchmark_result(output):
-    """Convert structured C benchmark output from JSON."""
+    """Extract benchmark results from the C program's text or JSON output."""
     try:
-        return json.loads(output)
-
+        data = json.loads(output)
     except json.JSONDecodeError:
-        print("Could not read the benchmark JSON output.")
-        return None
+        data = None
+
+    if isinstance(data, dict):
+        return data
+
+    if isinstance(data, list) and all(isinstance(item, dict) for item in data):
+        if data and all(
+            item.get("benchmark_type") == data[0].get("benchmark_type")
+            and "algorithm_name" in item
+            and "execution_time" in item
+            for item in data
+        ):
+            return {
+                "benchmark_type": data[0]["benchmark_type"],
+                "result": [
+                    {
+                        "algorithm_name": item["algorithm_name"],
+                        "execution_time": item["execution_time"],
+                    }
+                    for item in data
+                ],
+            }
+
+    json_lines = []
+    for line in output.splitlines():
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(item, dict):
+            json_lines.append(item)
+    if json_lines and all(
+        item.get("benchmark_type") == json_lines[0].get("benchmark_type")
+        and "algorithm_name" in item
+        and "execution_time" in item
+        for item in json_lines
+    ):
+        return {
+            "benchmark_type": json_lines[0]["benchmark_type"],
+            "result": [
+                {
+                    "algorithm_name": item["algorithm_name"],
+                    "execution_time": item["execution_time"],
+                }
+                for item in json_lines
+            ],
+        }
+
+    results = []
+    benchmark_type = None
+    target = None
+
+    if "sorting benchmark results" in output.lower():
+        benchmark_type = "Sorting"
+        ranking = output.split("Ranking (fastest to slowest)", 1)
+        if len(ranking) == 2:
+            time_pattern = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+            for line in ranking[1].splitlines():
+                match = re.match(
+                    rf"^\s*\d+\s+(.+?)\s+({time_pattern})\s+seconds\s*$",
+                    line,
+                )
+                if match:
+                    results.append({
+                        "algorithm_name": match.group(1).strip(),
+                        "execution_time": float(match.group(2)),
+                    })
+
+    elif "searching benchmark results" in output.lower():
+        benchmark_type = "Searching"
+        target_match = re.search(r"^\s*Target:\s*(-?\d+)\s*$", output, re.MULTILINE)
+        if target_match:
+            target = int(target_match.group(1))
+        time_pattern = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+        for line in output.splitlines():
+            match = re.match(
+                rf"^\s*(Linear Search|Binary Search)\s+"
+                rf"(?:Found|Not found)\s+({time_pattern})\s+seconds\s*$",
+                line,
+                re.IGNORECASE,
+            )
+            if match:
+                results.append({
+                    "algorithm_name": match.group(1).title(),
+                    "execution_time": float(match.group(2)),
+                })
+
+    elif "matrix benchmark" in output.lower():
+        benchmark_type = "Matrix"
+        time_pattern = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?"
+        match = re.search(
+            rf"Average time for matrix multiplication:\s*"
+            rf"({time_pattern})\s+seconds",
+            output,
+            re.IGNORECASE,
+        )
+        if match:
+            results.append({
+                "algorithm_name": "Matrix Multiplication",
+                "execution_time": float(match.group(1)),
+            })
+
+    if benchmark_type is None or not results:
+        raise ValueError("Could not parse benchmark results from the output.")
+
+    parsed = {"benchmark_type": benchmark_type, "result": results}
+    if target is not None:
+        parsed["target"] = target
+    return parsed
 
 
 # Backward-compatible alias for existing scripts.

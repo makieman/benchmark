@@ -13,6 +13,7 @@ def get_database_connection():
     """Establish a connection to the SQLite database."""
     DATABASE_DIR.mkdir(parents=True, exist_ok=True)  # Ensure the database directory exists
     connection = sqlite3.connect(DATABASE_PATH)
+    connection.execute("PRAGMA  foreign_keys = ON")
     return connection
 
 
