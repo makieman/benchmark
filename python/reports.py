@@ -1,8 +1,8 @@
-from database import get_recent_run, get_run_results
+from database import get_recent_runs, get_run_results
 
 
 def display_benchmark_history():
-    runs = get_run_results()
+    runs = get_recent_runs()
 
     print("\n===Bechlabs history===")
 
@@ -15,13 +15,16 @@ def display_benchmark_history():
 
         print(f"\nRun ID: {run_id}")
         print(f"Date: {run_date}")
+        print(f"Date: {run_date}")
 
         if target is not None:
             print(f"search target {target}")
             print("\nAlgorithm results:")
 
             results = get_run_results(run_id)
-
+        if not results:
+            print("No algorithm results found for this run.")
+        else:
             for algorithm, execution_time in results:
                 print(f"{algorithm}: {execution_time:.6f} seconds")
 
