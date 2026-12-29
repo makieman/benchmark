@@ -185,3 +185,29 @@ def get_run_results(run_id):
         return cursor.fetchall()
     finally:
         connection.close()
+
+
+def get_laptop_info(run_id):
+    """Retrive laptop specification for a benchmark run."""
+
+    connection = get_database_connection()
+    try:
+        cursor = connection.cursor()
+        cursor.execute(
+            """
+            SELECT
+                operating_system,
+                os_version,
+                cpu_counts,
+                python_version,
+                cpu_model,
+                ram_size,
+                gpu_model
+            FROM laptop_info
+            WHERE run_id = ?
+            """,
+            (run_id,),
+        )
+        return cursor.fetchone()
+    finally:
+        connection.close()
