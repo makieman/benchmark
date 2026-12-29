@@ -1,4 +1,4 @@
-from database import get_recent_runs, get_run_results
+from database import get_recent_runs, get_run_results, get_laptop_info
 
 
 def display_benchmark_history():
@@ -21,7 +21,23 @@ def display_benchmark_history():
             print(f"Search target: {target}")
 
         print("\nAlgorithm Results:")
+        laptop = get_laptop_info(run_id)
 
+        print("\n Laptop Specifications: ")
+        if laptop:
+            labels = [
+                "Operating System",
+                "OS version",
+                "CPU Count",
+                "Python Model",
+                "RAM",
+                "GPU"
+            ]
+            for label, value in zip(labels, laptop):
+             
+             print(f"{label} : {value}")
+        else:
+            print("Laptop specification not recorded for this run.")
         results = get_run_results(run_id)
 
         if not results:
@@ -31,7 +47,6 @@ def display_benchmark_history():
                 print(f"{algorithm}: {execution_time:.6f} seconds")
 
         print("-----------------------------")
-
 
 if __name__ == "__main__":
     display_benchmark_history()
