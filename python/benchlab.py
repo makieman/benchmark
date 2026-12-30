@@ -1,6 +1,6 @@
 from runner import parse_benchmark_result, run_benchmark
 from database import initialize_database, save_benchmark_run, save_laptop_info
-from reports import display_benchmark_history
+from reports import compare_benchmark_runs, display_benchmark_history
 from system_info import get_laptop_specs
 
 
@@ -9,9 +9,10 @@ def display_menu():
     print("\nBenchmark Menu:")
     print("1. Sorting Benchmark") 
     print("2. Searching Benchmark")
-    print("3. Matrix benchmark")
+    print("3. Matrix Benchmark")
     print("4. View Benchmark History")
-    print("5. Exit")
+    print("5. Compare Benchmark Runs")
+    print("6. Exit")
 
 def main():
     initialize_database()
@@ -19,15 +20,18 @@ def main():
         display_menu()
 
         choice = input("\nSelect a benchmark: ")
-        if choice == "5":
-            print("Exiting Benchalab. see ya!")
+        if choice == "6":
+            print("Exiting BenchLab. See you!")
             break
         if choice == "4":
             display_benchmark_history()
             continue
+        if choice == "5":
+            compare_benchmark_runs()
+            continue
 
         if choice not in ("1", "2", "3"):
-            print("Invalid choice. Please select a number between 1 and 5.")
+            print("Invalid choice. Please select a number between 1 and 6.")
             continue
 
         if choice == "2":

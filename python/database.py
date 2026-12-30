@@ -99,7 +99,7 @@ def initialize_database():
             ram_size TEXT NOT NULL,
             gpu_model TEXT NOT NULL,
             FOREIGN KEY (benchmark_id) REFERENCES benchmark_results(id) ON DELETE CASCADE
-        )
+        ) 
     """)
 
     connection.commit()
