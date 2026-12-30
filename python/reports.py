@@ -83,7 +83,7 @@ def compare_benchmark_runs():
     if first_id not in run_lookup or second_id not in run_lookup:
         print("One or both Run IDs could not be found.")
         return
-
+ 
     first_run = run_lookup[first_id]
     second_run = run_lookup[second_id]
 
