@@ -28,8 +28,9 @@ def display_benchmark_history():
             labels = [
                 "Operating System",
                 "OS version",
-                "CPU Count",
-                "Python Model",
+                "Logical Processor Count",
+                "Python Version",
+                "CPU Model",
                 "RAM",
                 "GPU"
             ]
@@ -107,6 +108,10 @@ def compare_benchmark_runs():
     print("\n=== Benchmark Comparison ===")
     print(f"Benchmark: {first_run[1]}")
     print(f"Run {first_id} vs Run {second_id}")
+    print(
+        "Note: timings are affected by system load and running conditions, "
+        "so they are not definitive hardware measurements."
+    )
 
     print("\nAlgorithm          Run 1          Run 2          Difference")
 

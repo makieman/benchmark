@@ -48,9 +48,12 @@ int binary_search(const int number[], int size, int target)
     return -1;
 }
 // searching benchmark 
-void searching_benchmark(void)
+void searching_benchmark(int json_mode)
 {   
-    printf("--- Searching Benchmark ---\n");
+    if (!json_mode)
+    {
+        printf("--- Searching Benchmark ---\n");
+    }
     int number[SIZE];
 
     for(int i = 0; i < SIZE; i++)
@@ -58,8 +61,24 @@ void searching_benchmark(void)
         number[i] = i + 1;
     }
     int target;
-    printf("Enter a target number to search for (1 to %d): ", SIZE);
-    scanf("%d", &target);
+    if (!json_mode)
+    {
+        printf("Enter a target number to search for (1 to %d): ", SIZE);
+    }
+    if (scanf("%d", &target) != 1)
+    {
+        printf("Invalid target. Please enter a whole number between 1 and %d.\n", SIZE);
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF)
+        {
+        }
+        return;
+    }
+    if (target < 1 || target > SIZE)
+    {
+        printf("Invalid target. Please enter a number between 1 and %d.\n", SIZE);
+        return;
+    }
      double linear_total = 0.0;
      double binary_total = 0.0;
 
@@ -95,6 +114,17 @@ void searching_benchmark(void)
        binary_total += binary_time;
      }
      double binary_average = binary_total / (TRIALS * ITERATIONS);
+
+     if (json_mode)
+     {
+         printf("{\"benchmark_type\":\"Searching\",\"target\":%d,"
+                "\"algorithm_name\":\"Linear Search\","
+                "\"execution_time\":%.9f}\n", target, linear_average);
+         printf("{\"benchmark_type\":\"Searching\",\"target\":%d,"
+                "\"algorithm_name\":\"Binary Search\","
+                "\"execution_time\":%.9f}\n", target, binary_average);
+         return;
+     }
 
      printf("\n=== Searching Benchmark Results ===\n");
      printf("Dataset size: %d\n", SIZE);

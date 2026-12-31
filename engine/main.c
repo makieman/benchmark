@@ -10,7 +10,6 @@ typedef struct {
     double avg_time;
 }sortingResult;
   // json result contaimig the all the 3 allgoritim result
-void searching_benchmark(void);
 double sorting_benchmark(void);
 double  merge_sort_benchmark(void);
 double insertion_sort(void);
@@ -33,20 +32,26 @@ int main(int argc, char *argv[])
     int json_mode = (argc > 1 && strcmp(argv[1], "--json") == 0);
     int choice = 0;
 
-    printf("Welcome to BenchLab!\n");
-    printf("Laptop benchmarking tool\n");
+    if (!json_mode)
+    {
+        printf("Welcome to BenchLab!\n");
+        printf("Laptop benchmarking tool\n");
+    }
 
     for (;;)
     {
         int status;
         int ch;
 
-        printf("\nSelect a benchmark to run:\n");
-        printf("1. Sorting algorithm\n");
-        printf("2. Searching algorithm\n");
-        printf("3. Matrix algorithm\n");
-        printf("4. Exit\n");
-        printf("Enter your choice: ");
+        if (!json_mode)
+        {
+            printf("\nSelect a benchmark to run:\n");
+            printf("1. Sorting algorithm\n");
+            printf("2. Searching algorithm\n");
+            printf("3. Matrix algorithm\n");
+            printf("4. Exit\n");
+            printf("Enter your choice: ");
+        }
 
         status = scanf("%d", &choice);
         if (status == EOF)
@@ -76,7 +81,10 @@ int main(int argc, char *argv[])
         {
             case 1:
                 {
-                    printf("\n=== Sorting Benchmark Results ===\n\n");
+                    if (!json_mode)
+                    {
+                        printf("\n=== Sorting Benchmark Results ===\n\n");
+                    }
                     double bubble_avg_time = sorting_benchmark();
                     double insertion_avg_time = insertion_sort();
                     double merge_avg_time = merge_sort_benchmark();
@@ -120,13 +128,16 @@ int main(int argc, char *argv[])
                 }
                 break;
             case 2:
-                searching_benchmark();
+                searching_benchmark(json_mode);
                 break;
             case 3:
-                matrix_benchmark();
+                matrix_benchmark(json_mode);
                 break;
             case 4:
-                printf("Thank you for using BenchLab!\n");
+                if (!json_mode)
+                {
+                    printf("Thank you for using BenchLab!\n");
+                }
                 return 0;
             default:
                 printf("Invalid choice. Please select a number between 1 and 4 above .\n");

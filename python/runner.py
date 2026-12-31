@@ -12,16 +12,21 @@ def run_benchmark(choice, target=None):#matrix application does not require a ta
 
     if choice not in (1,2,3,4):
         return "Invalid choice. Please select a number between 1 and 4."
+    if choice == 2:
+        if isinstance(target, bool) or not isinstance(target, int):
+            return "Error: Searching target must be a whole number between 1 and 10000."
+        if target < 1 or target > 10000:
+            return "Error: Searching target must be between 1 and 10000."
 
     if not EXECUTABLE.exists():
-        return "Error: Benchmark executaable not found ."
+        return "Error: Benchmark executable not found."
     try: 
         input_data = f"{choice}\n"
         if choice == 2:
             input_data += f"{target}\n"
         input_data += "4\n"
         result = subprocess.run(
-            [str(EXECUTABLE)],
+            [str(EXECUTABLE), "--json"],
             input=input_data,
             capture_output = True,
             text = True,
@@ -51,7 +56,7 @@ def parse_benchmark_result(output):
             and "execution_time" in item
             for item in data
         ):
-            return {
+            parsed = {
                 "benchmark_type": data[0]["benchmark_type"],
                 "result": [
                     {
@@ -61,6 +66,9 @@ def parse_benchmark_result(output):
                     for item in data
                 ],
             }
+            if data[0].get("target") is not None:
+                parsed["target"] = data[0]["target"]
+            return parsed
 
     json_lines = []
     for line in output.splitlines():
@@ -76,7 +84,7 @@ def parse_benchmark_result(output):
         and "execution_time" in item
         for item in json_lines
     ):
-        return {
+        parsed = {
             "benchmark_type": json_lines[0]["benchmark_type"],
             "result": [
                 {
@@ -86,6 +94,9 @@ def parse_benchmark_result(output):
                 for item in json_lines
             ],
         }
+        if json_lines[0].get("target") is not None:
+            parsed["target"] = json_lines[0]["target"]
+        return parsed
 
     results = []
     benchmark_type = None

@@ -180,16 +180,6 @@ double merge_sort_benchmark(void)
 
     double average_time = total_time / TRIALS;
 
-    printf("Merge Sort\n");
-    printf("  Dataset size: %d\n", SIZE);
-    printf("  First 10 sorted values: ");
-
-    for (int i = 0; i < 10; i++)
-    {
-        printf("%d ", numbers[i]);
-    }
-
-    printf("\n  Average time: %.6f seconds\n\n", average_time);
     free(numbers);
     free(temp);
     return average_time;

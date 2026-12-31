@@ -9,3 +9,7 @@ all: $(TARGET)
 
 $(TARGET): $(SOURCES) $(HEADERS) Makefile
 	$(CC) $(CFLAGS) $(SOURCES) -o $(TARGET)
+
+.PHONY: clean
+clean:
+	rm -f $(TARGET)

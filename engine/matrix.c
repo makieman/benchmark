@@ -26,7 +26,7 @@ static void multiply_matrices(
     }
 }
 
-void matrix_benchmark(void)
+void matrix_benchmark(int json_mode)
 {
     const size_t matrix_elements = (size_t)SIZE * SIZE;
     int *a = malloc(matrix_elements * sizeof *a);
@@ -50,9 +50,12 @@ void matrix_benchmark(void)
 
     double total_time = 0.0;
 
-    printf("--- Matrix Benchmark ---\n");
-    printf("Matrix size: %d x %d\n", SIZE, SIZE);
-    printf("Number of trials: %d\n", TRIALS);
+    if (!json_mode)
+    {
+        printf("--- Matrix Benchmark ---\n");
+        printf("Matrix size: %d x %d\n", SIZE, SIZE);
+        printf("Number of trials: %d\n", TRIALS);
+    }
 
     for (int trial = 0; trial < TRIALS; trial++)
     {
@@ -68,19 +71,28 @@ void matrix_benchmark(void)
         total_time += (double)(end - start) / CLOCKS_PER_SEC;
     }
 
-    printf("\nTop-left 3 x 3 section of result:\n");
-    for (int i = 0; i < 3; i++)
-    {
-        for (int j = 0; j < 3; j++)
-        {
-            printf("%6d", result[i * SIZE + j]);
-        }
-        printf("\n");
-    }
     double avarage_time = total_time / TRIALS;
-
-    printf("\nAverage time for matrix multiplication: %.6f seconds\n",
-           avarage_time);
+    if (json_mode)
+    {
+        printf("{\"benchmark_type\":\"Matrix\","
+               "\"algorithm_name\":\"Matrix Multiplication\","
+               "\"execution_time\":%.9f}\n",
+               avarage_time);
+    }
+    else
+    {
+        printf("\nTop-left 3 x 3 section of result:\n");
+        for (int i = 0; i < 3; i++)
+        {
+            for (int j = 0; j < 3; j++)
+            {
+                printf("%6d", result[i * SIZE + j]);
+            }
+            printf("\n");
+        }
+        printf("\nAverage time for matrix multiplication: %.6f seconds\n",
+               avarage_time);
+    }
 
     free(a);
     free(b);

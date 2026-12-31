@@ -86,6 +86,26 @@ class ParseBenchmarkResultTests(unittest.TestCase):
             },
         )
 
+    def test_parses_searching_line_delimited_json_with_target(self):
+        output = (
+            '{"benchmark_type":"Searching","target":42,'
+            '"algorithm_name":"Linear Search","execution_time":0.00001}\n'
+            '{"benchmark_type":"Searching","target":42,'
+            '"algorithm_name":"Binary Search","execution_time":0.0000001}\n'
+        )
+
+        self.assertEqual(
+            parse_benchmark_result(output),
+            {
+                "benchmark_type": "Searching",
+                "target": 42,
+                "result": [
+                    {"algorithm_name": "Linear Search", "execution_time": 0.00001},
+                    {"algorithm_name": "Binary Search", "execution_time": 0.0000001},
+                ],
+            },
+        )
+
     def test_rejects_unrecognized_output(self):
         with self.assertRaises(ValueError):
             parse_benchmark_result("benchmark failed")
