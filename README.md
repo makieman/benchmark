@@ -207,13 +207,16 @@ The database tests use a temporary database. They do not initialize or modify
 
 Demonstration video: **[add your final CS50x video URL here]**
 
-## Manual CS50x Submission Steps
+## TODO
 
-You must:
-
+## TODO 1
 1. Record a demonstration video that explains and shows the project.
+## TODO 2
 2. Explain the problem, architecture, database, and a key algorithm in your own
    words.
+## TODO 3
 3. Confirm that the project is saved in the GitHub repository.
+## TODO 4 
 4. Add the demonstration video URL to this README and submit it through the
+## TODOO 5 
    CS50x submission process.
