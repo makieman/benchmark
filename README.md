@@ -1,6 +1,6 @@
 # BenchLab
 
-BenchLab is a command-line benchmark application created for the CS50x 2026
+BenchLab is a command-line benchmark application 
 final project. It measures sorting, searching, and matrix-multiplication
 algorithms, saves the measurements and laptop information in SQLite, and lets
 the user review and compare previous runs.
@@ -31,19 +31,16 @@ CPU scheduling, thermal limits, and other running conditions can affect them.
 - Standard-library-only Python tests and runtime code.
 
 ## Technologies
-
-- C11
-- GCC
 - Python 3
 - SQLite 3
-- GNU Make or direct GCC compilation
+- direct GCC compilation
 - Python `unittest`
 
 ## Architecture
 
 ```text
 Python menu (benchlab.py)
-        |
+       |
         v
 Python runner (runner.py)
         |
