@@ -1,7 +1,7 @@
 # BenchLab
 
 BenchLab is a command-line benchmark application 
-final project. It measures sorting, searching, and matrix-multiplication
+. It measures sorting, searching, and matrix-multiplication
 algorithms, saves the measurements and laptop information in SQLite, and lets
 the user review and compare previous runs.
 
