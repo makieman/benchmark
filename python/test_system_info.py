@@ -41,6 +41,67 @@ class LaptopSpecificationTests(unittest.TestCase):
         self.assertEqual(specs["ram_size"], "Unknown")
         self.assertEqual(specs["gpu_model"], "Unknown")
 
+    def test_collects_linux_hardware_from_proc_and_lspci(self):
+        proc_files = {
+            "/proc/cpuinfo": (
+                "processor : 0\n"
+                "model name : Test Linux CPU\n"
+            ),
+            "/proc/meminfo": "MemTotal:       16777216 kB\n",
+        }
+        with (
+            patch.object(platform, "system", return_value="Linux"),
+            patch.object(platform, "version", return_value="Test Linux"),
+            patch.object(platform, "processor", return_value="x86_64"),
+            patch.object(platform, "python_version", return_value="3.14"),
+            patch.object(system_info.os, "cpu_count", return_value=8),
+            patch.object(
+                system_info,
+                "_read_text",
+                side_effect=lambda path: proc_files.get(path),
+            ),
+            patch.object(
+                system_info,
+                "_get_command_output",
+                return_value=(
+                    "00:02.0 VGA compatible controller: Test Integrated GPU\n"
+                    "01:00.0 3D controller: Test Discrete GPU"
+                ),
+            ),
+        ):
+            specs = system_info.get_laptop_specs()
+
+        self.assertEqual(specs["cpu_model"], "Test Linux CPU")
+        self.assertEqual(specs["ram_size"], "16.00 GB")
+        self.assertEqual(
+            specs["gpu_model"],
+            "Test Integrated GPU, Test Discrete GPU",
+        )
+
+    def test_collects_macos_hardware_with_platform_utilities(self):
+        with (
+            patch.object(platform, "system", return_value="Darwin"),
+            patch.object(platform, "version", return_value="Test macOS"),
+            patch.object(platform, "processor", return_value="arm"),
+            patch.object(platform, "python_version", return_value="3.14"),
+            patch.object(system_info.os, "cpu_count", return_value=8),
+            patch.object(
+                system_info,
+                "_get_command_output",
+                side_effect=[
+                    None,
+                    "17179869184",
+                    "Chip: Apple M3",
+                    "Chipset Model: Apple M3 GPU",
+                ],
+            ),
+        ):
+            specs = system_info.get_laptop_specs()
+
+        self.assertEqual(specs["cpu_model"], "Apple M3")
+        self.assertEqual(specs["ram_size"], "16.00 GB")
+        self.assertEqual(specs["gpu_model"], "Apple M3 GPU")
+
 
 if __name__ == "__main__":
     unittest.main()
