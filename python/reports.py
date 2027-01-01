@@ -20,10 +20,9 @@ def display_benchmark_history():
         if target is not None:
             print(f"Search target: {target}")
 
-        print("\nAlgorithm Results:")
         laptop = get_laptop_info(run_id)
 
-        print("\n Laptop Specifications: ")
+        print("\nLaptop Specifications:")
         if laptop:
             labels = [
                 "Operating System",
@@ -35,10 +34,11 @@ def display_benchmark_history():
                 "GPU"
             ]
             for label, value in zip(labels, laptop):
-             
-             print(f"{label} : {value}")
+                print(f"{label} : {value}")
         else:
             print("Laptop specification not recorded for this run.")
+
+        print("\nAlgorithm Results:")
         results = get_run_results(run_id)
 
         if not results:
