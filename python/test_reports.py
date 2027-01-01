@@ -32,19 +32,21 @@ class ReportLaptopSpecificationTests(unittest.TestCase):
             reports.display_benchmark_history()
 
         text = output.getvalue()
-        for label in (
-            "Operating System",
-            "OS version",
-            "Logical Processor Count",
-            "Python Version",
-            "CPU Model",
-            "RAM",
-            "GPU",
+        for label, value in (
+            ("Operating System", laptop["operating_system"]),
+            ("OS version", laptop["os_version"]),
+            ("Logical Processor Count", laptop["cpu_counts"]),
+            ("Python Version", laptop["python_version"]),
+            ("CPU Model", laptop["cpu_model"]),
+            ("RAM", laptop["ram_size"]),
+            ("GPU", laptop["gpu_model"]),
         ):
-            self.assertIn(f"{label} :", text)
+            self.assertIn(f"{label} : {value}", text)
 
-        for value in laptop.values():
-            self.assertIn(str(value), text)
+        self.assertLess(
+            text.index("Laptop Specifications:"),
+            text.index("Algorithm Results:"),
+        )
 
     def test_comparison_rejects_comparing_run_with_itself(self):
         runs = [(1, "Sorting", None, "2026-12-31"), (2, "Sorting", None, "2026-12-30")]

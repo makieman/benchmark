@@ -76,6 +76,27 @@ class DatabaseTests(unittest.TestCase):
         self.assertEqual(recent[0]["benchmark_type"], "Searching")
         self.assertEqual(recent[0]["target_value"], 42)
 
+    def test_save_laptop_info_retrieves_by_benchmark_id(self):
+        run_id = database.save_benchmark_run("Sorting", [])
+
+        laptop_id = database.save_laptop_info(
+            run_id,
+            {
+                "operating_system": "Linux",
+                "os_version": "Test Linux",
+                "cpu_model": "Test CPU",
+                "ram_size": "8.00 GB",
+                "gpu_model": "Test GPU",
+            },
+        )
+
+        self.assertIsInstance(laptop_id, int)
+        laptop = database.get_laptop_info(run_id)
+        self.assertEqual(laptop["operating_system"], "Linux")
+        self.assertEqual(laptop["cpu_model"], "Test CPU")
+        with self.assertRaises(sqlite3.IntegrityError):
+            database.save_laptop_info(run_id, {})
+
     def test_failed_laptop_save_rolls_back_the_entire_benchmark_run(self):
         specs = {"cpu_counts": object()}
 

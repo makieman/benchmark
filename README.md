@@ -23,8 +23,7 @@ CPU scheduling, thermal limits, and other running conditions can affect them.
 - 128 × 128 matrix multiplication.
 - Human-readable C output and machine-readable JSON output.
 - SQLite persistence of benchmark runs and algorithm results.
-- Windows laptop information collection where the required system information
-  is available.
+- Best-effort laptop information collection on Windows, Linux, and macOS.
 - Benchmark history with run ID, benchmark type, date, target, algorithms,
   timings, and laptop specifications.
 - Run comparison with incompatible-run validation and percentage differences.
@@ -85,7 +84,10 @@ menu and database responsibilities remain in Python.
 - `python/database.py` initializes and accesses the SQLite database.
 - `python/reports.py` displays history and compares two compatible runs.
 - `python/system_info.py` collects operating-system, CPU, memory, GPU, and
-  Python version information.
+  Python version information. It reads Linux CPU and memory data from `/proc`,
+  uses `lspci` when available for Linux GPU data, and uses `sysctl` and
+  `system_profiler` on macOS. Windows hardware details are queried with
+  PowerShell.
 
 ## Database Structure
 
@@ -108,13 +110,13 @@ Deleting a benchmark run cascades to its algorithm results.
 
 ### `laptop_info`
 
-- `run_id`: unique identifier for the run's laptop information.
-- `benchmark_id`: foreign key to `benchmark_results.id`.
+- `benchmark_id`: unique foreign key to `benchmark_results.id`.
 - Stores operating system, OS version, processor, logical processor count,
   Python version, CPU model, RAM, and GPU model.
 
-Database initialization is additive. It uses `CREATE TABLE IF NOT EXISTS` and
-does not reset or delete existing benchmark history.
+Database initialization creates missing tables without resetting benchmark
+history. It migrates the previous duplicate `run_id`/`benchmark_id` laptop
+schema to the unique `benchmark_id` relationship.
 
 ## How the C Engine Works
 
@@ -158,20 +160,15 @@ after C source changes.
 
 ## Run Tests
 
-From the `python` directory:
+From the project root:
 
 ```powershell
-python -m unittest test_runner.py test_database.py test_reports.py test_searching.py test_system_info.py
+python -m unittest discover -s python -p "test_*.py"
 ```
 
-You can run discovery instead:
-
-```powershell
-python -m unittest discover -p "test_*.py"
-```
-
-The database tests use a temporary database. They do not initialize or modify
-`Database/benchmark.db`.
+The suite covers the benchmark runner, database persistence and migration,
+platform hardware-information fallbacks, and history reporting. Database tests
+use a temporary database and do not modify `Database/benchmark.db`.
 
 ## Design Decisions
 
@@ -185,9 +182,9 @@ The database tests use a temporary database. They do not initialize or modify
 
 ## Known Limitations
 
-- BenchLab is primarily tested on Windows.
-- GPU information may be unavailable outside Windows or if PowerShell queries
-  fail.
+- Hardware information depends on platform-specific data sources being
+  available; GPU details may be unavailable if `lspci`, `system_profiler`, or
+  PowerShell queries fail.
 - `clock()` timing resolution varies by system.
 - Search timing can appear extremely small, especially for binary search.
 - Benchmarks cannot isolate the machine from all external activity.
@@ -197,7 +194,6 @@ The database tests use a temporary database. They do not initialize or modify
 ## Future Improvements
 
 - Add high-resolution platform timers.
-- Support Linux and macOS hardware collection more fully.
 - Add result charts and summary statistics.
 - Add warm-up trials and configurable trial counts.
 - Show test confidence and variability.
