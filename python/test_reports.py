@@ -8,15 +8,15 @@ import reports
 
 class ReportLaptopSpecificationTests(unittest.TestCase):
     def test_history_displays_all_seven_laptop_fields_with_accurate_labels(self):
-        laptop = (
-            "Windows",
-            "10.0",
-            8,
-            "3.14",
-            "Example CPU",
-            "16.00 GB",
-            "Example GPU",
-        )
+        laptop = {
+            "operating_system": "Windows",
+            "os_version": "10.0",
+            "cpu_counts": 8,
+            "python_version": "3.14",
+            "cpu_model": "Example CPU",
+            "ram_size": "16.00 GB",
+            "gpu_model": "Example GPU",
+        }
         output = io.StringIO()
 
         with (
@@ -43,7 +43,7 @@ class ReportLaptopSpecificationTests(unittest.TestCase):
         ):
             self.assertIn(f"{label} :", text)
 
-        for value in laptop:
+        for value in laptop.values():
             self.assertIn(str(value), text)
 
     def test_comparison_rejects_comparing_run_with_itself(self):

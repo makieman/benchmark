@@ -25,16 +25,16 @@ def display_benchmark_history():
         print("\nLaptop Specifications:")
         if laptop:
             labels = [
-                "Operating System",
-                "OS version",
-                "Logical Processor Count",
-                "Python Version",
-                "CPU Model",
-                "RAM",
-                "GPU"
+                ("operating_system", "Operating System"),
+                ("os_version", "OS version"),
+                ("cpu_counts", "Logical Processor Count"),
+                ("python_version", "Python Version"),
+                ("cpu_model", "CPU Model"),
+                ("ram_size", "RAM"),
+                ("gpu_model", "GPU"),
             ]
-            for label, value in zip(labels, laptop):
-                print(f"{label} : {value}")
+            for field, label in labels:
+                print(f"{label} : {laptop[field]}")
         else:
             print("Laptop specification not recorded for this run.")
 

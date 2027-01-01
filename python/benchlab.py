@@ -1,5 +1,5 @@
 from runner import parse_benchmark_result, run_benchmark
-from database import initialize_database, save_benchmark_run, save_laptop_info
+from database import initialize_database, save_benchmark_run
 from reports import compare_benchmark_runs, display_benchmark_history
 from system_info import get_laptop_specs
 
@@ -57,8 +57,8 @@ def main():
                 parsed["benchmark_type"],
                 parsed["result"],
                 parsed.get("target"),
+                specs=get_laptop_specs(),
             )
-            save_laptop_info(run_id, get_laptop_specs())
             print(f"\nBenchmark run saved with ID: {run_id}")
         except ValueError as error:
             print(f"Error parsing benchmark output: {error}")

@@ -17,13 +17,12 @@ CREATE TABLE IF NOT EXISTS algorithm_results (
 
 CREATE TABLE IF NOT EXISTS laptop_info (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    run_id INTEGER NOT NULL UNIQUE,
     os_version TEXT,
     operating_system TEXT,
     processor TEXT,
     cpu_counts INTEGER,
     python_version TEXT,
-    benchmark_id INTEGER NOT NULL,
+    benchmark_id INTEGER NOT NULL UNIQUE,
     cpu_model TEXT NOT NULL,
     ram_size TEXT NOT NULL,
     gpu_model TEXT NOT NULL,
